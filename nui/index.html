@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dokku_Names Vue Version</title>
+    <!-- Vue 3 CDN -->
+    <!-- <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="https://kit.fontawesome.com/96aecfee84.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="./css/new.css">
+    <script src="./js/index.js" defer></script>
+
+</head>
+
+<body>
+    <div id="app">
+        <div id="container">
+            <div id="tickModal" 
+                 v-if="showTickModal" 
+                 class="modal" 
+                 role="dialog" 
+                 aria-modal="true" 
+                 aria-labelledby="tmTitle"
+                 aria-describedby="tmDesc" 
+                 tabindex="-1" 
+                 @keydown.escape.stop.prevent="closeTickModal" 
+                 :style="modalStyle">
+                <!-- Header -->
+                <div class="modalHeader" @mousedown="onHeaderMouseDown">
+                    <div class="titleWrap">
+                        <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                        <h2 id="tmTitle" class="title">이름표 업데이트 주기</h2>
+                    </div>
+                    <button type="button" class="closeBtn" @click="closeTickModal" aria-label="닫기">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- Body -->
+                <div class="modalBody">
+                    <div id="tmForm">
+                        <!-- 업데이트 간격 -->
+                        <div class="row">
+                            <label for="tmRange" class="label">업데이트 간격</label>
+                            <output id="tmValue" class="value" :for="'tmRange'">
+                                {{ targetMs }} ms ({{ Math.round(1000/Math.max(1, targetMs)) }} fps)
+                            </output>
+                        </div>
+
+                        <input id="tmRange" type="range" min="1" max="33" step="1" :value="targetMs"
+                            @input="onMsInput($event)" @change="onMsCommit($event)"
+                            aria-labelledby="tmTitle" aria-describedby="tmHint tmDesc" />
+
+                        <p class="hint" id="tmHint">왼쪽: 1ms (~1000fps) / 오른쪽: 33ms (~30fps) / 기본값 16ms (60fps)</p>
+                        <p class="desc" id="tmDesc">
+                            이름표 위치/상태를 갱신하는 주기를 설정합니다. 값이 낮을수록 더 부드럽지만 성능 부담이 커질 수 있습니다.
+                        </p>
+
+                        <!-- 표시 모드 -->
+                        <fieldset class="group mode-group">
+                            <legend class="label group-legend">표시 모드</legend>
+                            <div class="segmented" role="radiogroup" aria-label="표시 모드">
+                                <input type="radio" id="mode-nui" name="mode" value="nui" :checked="renderMode==='nui'"
+                                    @change="setRenderMode('nui')" />
+                                <label for="mode-nui"><i class="fa-solid fa-window-restore" aria-hidden="true"></i> NUI
+                                    모드</label>
+
+                                <input type="radio" id="mode-draw" name="mode" value="draw"
+                                    :checked="renderMode==='draw'" @change="setRenderMode('draw')" />
+                                <label for="mode-draw"><i class="fa-solid fa-text-width" aria-hidden="true"></i> DRAWTXT
+                                    모드</label>
+                            </div>
+                        </fieldset>
+
+                        <!-- 머리위 칭호 -->
+                        <fieldset class="group nametag-group">
+                            <legend class="label group-legend">머리위 칭호</legend>
+                            <div class="segmented" role="radiogroup" aria-label="머리위 칭호">
+                                <input type="radio" id="name-on" name="nameToggle" value="on" :checked="nameTagOn"
+                                    @change="toggleNameTag(true)" />
+                                <label for="name-on"><i class="fa-solid fa-eye" aria-hidden="true"></i> 활성화</label>
+
+                                <input type="radio" id="name-off" name="nameToggle" value="off" :checked="!nameTagOn"
+                                    @change="toggleNameTag(false)" />
+                                <label for="name-off"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+                                    비활성화</label>
+                            </div>
+                        </fieldset>
+
+                    </div>
+                </div>
+            </div>
+
+            <div id="nuiDebug" v-if="showDebug">
+                <div>NUI FPS: {{ fps.toFixed(1) }}</div>
+                <div>Users: {{ userCount }}</div>
+            </div>
+            <!-- 사용자 정보를 반복하여 렌더링 -->
+            <section v-for="(user, id) in users" 
+                     :key="id" 
+                     class="user" 
+                     :id="id"
+                     v-memo="[user.styleStr, user.talking, user.chatMessage, user.metaHash]" 
+                     :style="user.styleStr">
+                <div class="nameBox">
+                    <p :class="{ active: user.talking }">
+                        {{ user.data?.name || user.name }} ( {{ user.data?.user_id }} )
+                    </p>
+                </div>
+                <div class="titleBox">
+                    <p v-if="user.data?.job" :style="user.data.jobColor ? 'color: ' + user.data.jobColor : ''">
+                        {{ user.data.job }}
+                    </p>
+                </div>
+                <div class="emojiBox">
+                    <p v-if="user.data?.displayEmoji">{{ user.data.displayEmoji }}</p>
+                    <div v-else-if="user.data?.displayCompanyIcon"
+                         class="companyIcon"
+                         :style="{ backgroundColor: user.data.displayCompanyIcon.bgColor || '#4F46E5' }">
+                        <span class="material-symbols-outlined"
+                              :style="{ color: user.data.displayCompanyIcon.iconColor || '#FFFFFF' }">
+                            {{ user.data.displayCompanyIcon.iconName || 'business' }}
+                        </span>
+                    </div>
+                    <p v-else-if="user.data?.emoji">{{ user.data.emoji }}</p>
+                </div>
+                <div class="imageBox">
+                    <p v-if="user.data?.headTitle" 
+                       class="head-title-image"
+                       :style="{ backgroundImage: 'url(./source/img/' + user.data.headTitle + ')' }"></p>
+                </div>
+                <div class="chatBox">
+                    <p v-if="user.chatMessage">{{ user.chatMessage }}</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+
+</html>

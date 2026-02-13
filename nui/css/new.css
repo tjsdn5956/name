@@ -1,0 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+@import url("https://proxy.dokku.co.kr/fonts/hgggothicssi.css");
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'CustomGothic', 'Noto Sans KR', sans-serif;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+:root {
+  --range-h: 10px;
+  --range-thumb: 16px;
+  --range-fill1: #9bb7ff;
+  --range-fill2: #7aa2b8;
+  --range-ring: rgba(122, 162, 184, .28);
+  --range-glow: rgba(122, 162, 184, .20);
+  --range-border: rgba(255, 255, 255, .08);
+  --range-border-strong: rgba(255, 255, 255, .14);
+}
+
+/* 모달 기본 스타일 */
+.modal {
+  position: absolute;
+  z-index: 10000;
+}
+
+/* 컨테이너 (기존의 빈 셀렉터 -> #tickModal 로 수정) */
+#tickModal {
+  position: absolute;
+  left: 65%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px;
+
+  /* 블러 제거 + 또렷한 딥톤 레이어 */
+  background:
+    linear-gradient(180deg, rgba(17, 22, 28, .98), rgba(13, 18, 23, .98));
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+
+  /* 입체감은 섀도우로만 */
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .04);
+
+  z-index: 10000;
+}
+
+/* 헤더 */
+/* 제목 래퍼 스타일 */
+.titleWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#tickModal .modalHeader {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px 0 14px;
+  background: linear-gradient(180deg, #0f141a, #0b1016);
+  border-bottom: 1px solid var(--border-soft);
+  user-select: none;
+  cursor: move;
+  position: relative;
+}
+
+#tickModal .modalHeader::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 120px;
+  transform: translateX(-50%);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, transparent, rgba(255, 255, 255, .05) 30%, transparent);
+  pointer-events: none;
+  opacity: .35;
+}
+
+#tickModal .modalHeader .title {
+  letter-spacing: .01em;
+}
+
+#tickModal .modalHeader .closeBtn {
+  margin-left: auto;
+  background: linear-gradient(180deg, #141a21, #0f141a);
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 9px;
+  color: #d7deea;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 8px 10px;
+  transition: transform .08s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+#tickModal .modalHeader .closeBtn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .45), 0 0 0 2px rgba(122, 162, 184, .25);
+}
+
+#tickModal .modalHeader .closeBtn:active {
+  transform: translateY(1px);
+}
+
+/* 바디 */
+#tickModal .modalBody {
+  padding-top: 12px;
+  padding: 15px;
+}
+
+#tickModal .modalBody .desc {
+  margin-top: 6px;
+  opacity: .85;
+  font-size: 12px;
+  color: #cfd6de;
+}
+
+/* 행 */
+#tickModal .row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+/* 푸터 */
+#tickModal .modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+/* 적용 버튼 */
+#tickModal .applyBtn {
+  background: linear-gradient(145deg, #33445c, #4d6584);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 10px;
+  padding: 9px 16px;
+  color: #f2f6ff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: transform .12s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+#tickModal .applyBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .65), 0 0 0 2px rgba(120, 140, 220, .30);
+}
+
+#tickModal .applyBtn:active {
+  transform: translateY(0);
+}
+
+/* 힌트 텍스트 */
+#tickModal .hint {
+  opacity: .8;
+  font-size: 12px;
+  margin-top: 6px;
+  color: #cfd6de;
+}
+
+/* ===== Range (톤 매칭) ===== */
+#tickModal input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  margin: 6px 0;
+}
+
+#tickModal input[type="range"]::-webkit-slider-runnable-track {
+  height: var(--range-h);
+  border-radius: 999px;
+  border: 1px solid var(--range-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 30%),
+    linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) top/100% 14px repeat-y,
+    linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px) left/14px 100% repeat-x,
+    linear-gradient(180deg, #111822, #0c1117);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .04),
+    0 6px 14px rgba(0, 0, 0, .35);
+}
+
+#tickModal input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--range-thumb);
+  height: var(--range-thumb);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: linear-gradient(145deg, #2a3b52, #4b6280);
+  box-shadow:
+    -2000px 0 0 2000px linear-gradient(90deg, var(--range-fill1), var(--range-fill2)),
+    0 4px 14px rgba(0, 0, 0, .45),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  margin-top: calc((var(--range-h) - var(--range-thumb)) / 2);
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+#tickModal input[type="range"]:hover::-webkit-slider-thumb {
+  filter: brightness(1.1);
+  box-shadow:
+    -2000px 0 0 2000px linear-gradient(90deg, var(--range-fill1), var(--range-fill2)),
+    0 6px 16px rgba(0, 0, 0, .5),
+    0 0 0 3px var(--range-glow),
+    inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+
+#tickModal input[type="range"]:active::-webkit-slider-thumb {
+  transform: translateZ(0) scale(1.06);
+}
+
+#tickModal input[type="range"]:focus-visible {
+  outline: none;
+}
+
+#tickModal input[type="range"]:focus-visible::-webkit-slider-runnable-track {
+  border-color: var(--range-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .05),
+    0 0 0 2px var(--range-ring),
+    0 6px 14px rgba(0, 0, 0, .35);
+}
+
+/* ===== 그룹 필드셋 스타일 ===== */
+.group {
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+}
+
+.group-legend {
+  min-width: 98px;
+  margin-bottom: 10px;
+}
+
+.mode-group {
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+}
+
+.nametag-group {
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+}
+
+/* ===== Segmented (톤 통일) ===== */
+#tickModal .segmented {
+  display: inline-flex;
+  gap: 6px;
+  background: linear-gradient(180deg, rgba(16, 20, 26, .85), rgba(12, 15, 20, .85));
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .03),
+    0 6px 14px rgba(0, 0, 0, .35);
+}
+
+#tickModal .segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+#tickModal .segmented label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  min-height: 30px;
+  color: #cfd6de;
+  letter-spacing: .01em;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, transform .08s ease;
+  white-space: nowrap;
+}
+
+#tickModal .segmented label:hover {
+  background: rgba(255, 255, 255, .05);
+  color: #e4e9f0;
+}
+
+#tickModal .segmented input:checked+label {
+  color: #eaf0ff;
+  background: linear-gradient(135deg, rgba(38, 50, 63, .65), rgba(20, 26, 33, .65));
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, .45),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  transform: translateY(-1px);
+}
+
+#nuiDebug {
+  position: absolute;
+  left: 500px;
+  top: 500px;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+#container>section {
+  position: absolute;
+  transform: translate3d(-50%, 0, 0);
+  width: 300px;
+  display: flex;
+  flex-direction: column-reverse;
+  text-align: center;
+  text-shadow: 1px 1px #000, 0 0 1px #000, 1px -1px 1px #000, -1px 1px 1px #000, -1px -1px 1px #000;
+  will-change: transform, left, bottom;
+  contain: layout paint style;
+}
+
+#container>section>.nameBox>p {
+}
+
+#container>section>.nameBox>p.active {
+  color: #c4a0ff;
+}
+
+#container>section>.titleBox>p {
+  font-size: 13px;
+  color: #ccadff;
+}
+
+#container>section>.emojiBox>p {
+  color: #fab7b7;
+  text-shadow: 1px 1px #000, 0 0 1px #000, 1px -1px 1px #000, -1px 1px 1px #000, -1px -1px 1px #000;
+  font-size: 16px;
+}
+
+/* 머리 타이틀 이미지 스타일 */
+.head-title-image {
+  width: auto;
+  height: 35px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin: 10px 0;
+}
+
+#container>section>.imageBox>p {
+  width: auto;
+  height: 35px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin: 10px 0;
+}
+
+#container>section>.chatBox>p {
+  z-index: 99;
+  position: relative;
+  padding: 10px;
+  width: 55%;
+  margin: 0 auto;
+  background-color: rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  color: #fff;
+  /* text-shadow: 0 0 0; */
+  border-radius: 8px;
+  word-break: break-all;
+  margin-bottom: 10px;
+  animation-name: scale;
+  /* 변경된 부분 */
+  animation-duration: 0.2s;
+  /* 추가된 부분 */
+  animation-timing-function: ease-out;
+  transform-origin: bottom;
+}
+
+@keyframes scale {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#container>section>.chatBox> ::after {
+  border: 10px solid;
+  border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+  content: "";
+  position: absolute;
+  transform: translateX(-50%);
+  left: 50%;
+  top: 95%;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.1));
+}
+
+#container>section>.emojiBox>.companyIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#container>section>.emojiBox>.companyIcon .material-symbols-outlined {
+  font-size: 14px;
+  line-height: 1;
+  text-shadow: none;
+}
